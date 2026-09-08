@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Macrolab S.A.S. - Sistema de Exportación</title>
+    <title>Macrolab Asociados S.A.S. - Sistema de Exportación</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -77,8 +77,8 @@
 <body>
 
 <div class="app-title">
-    <h1>MACROLAB ASOCIADOS S.A.S. — SISTEMA DE EXPORTACIÓN</h1>
-    <p>Generador de Lista de Empaque por Palet</p>
+    <h1> MACROLAB ASOCIADOS S.A.S. — SISTEMA DE EXPORTACIÓN </h1>
+    <p> Generador de Lista de Empaque por Palet </p>
 </div>
 
 <div class="grid-container">
@@ -110,8 +110,8 @@
                     <input type="number" step="0.01" id="newPesoNeto" value="11.16">
                 </div>
                 <div class="form-group">
-                    <label for="newTaraCaja">Tara empaque (kg):</label>
-                    <input type="number" step="0.01" id="newTaraCaja" value="1.04">
+                    <label for="newTaraCaja">Tara Caja (kg):</label>
+                    <input type="number" step="0.01" id="newTaraCaja" value="0.78">
                 </div>
             </div>
             <button class="btn-add" style="background: #1F4E78; margin-bottom:0;" onclick="guardarNuevaReferencia()">💾 GUARDAR EN CATÁLOGO</button>
@@ -179,7 +179,7 @@
                 <input type="text" id="factura" value="EXP-2025-12" oninput="actualizarMetadatos()">
             </div>
             <div class="form-group">
-                <label for="fecha">Fecha:</label>
+                <label for="fecha">Fecha Envio:</label>
                 <input type="date" id="fecha" value="2025-12-23" onchange="actualizarMetadatos()">
             </div>
         </div>
@@ -196,13 +196,20 @@
         </div>
 
         <div class="form-row">
-            <div class="form-group">
+            <div class="form-group" style="flex: 2;">
                 <label for="direccion">Dirección:</label>
                 <input type="text" id="direccion" value="7888 Marathon Dr suite K" oninput="actualizarMetadatos()">
             </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="codigo_postal">Código Postal:</label>
+                <input type="text" id="codigo_postal" value="94550" oninput="actualizarMetadatos()">
+            </div>
+        </div>
+
+        <div class="form-row">
             <div class="form-group">
                 <label for="ciudad_pais">Ciudad y País:</label>
-                <input type="text" id="ciudad_pais" value="Livermore, CA 94550 EE. UU." oninput="actualizarMetadatos()">
+                <input type="text" id="ciudad_pais" value="Livermore, CA, EE. UU." oninput="actualizarMetadatos()">
             </div>
         </div>
 
@@ -223,7 +230,7 @@
         <div class="pl-header">
             <div class="pl-company">
                 <h2>MACROLAB ASOCIADOS S.A.S.</h2>
-                <p>NIT: 890.937.997 | Medellín, Colombia</p>
+                <p>NIT: 890.937.997-1</p>
             </div>
             <div class="pl-badge">LISTA DE EMPAQUE</div>
         </div>
@@ -232,9 +239,10 @@
             <div class="pl-meta-item"><strong>Empresa Cliente:</strong> <span id="docEmpresa">PERISCOPE ENTERPRISES, INC. / NIMBUS DENTAL</span></div>
             <div class="pl-meta-item"><strong>N° Factura:</strong> <span id="docFactura">EXP-2025-12</span></div>
             <div class="pl-meta-item"><strong>Dirección:</strong> <span id="docDireccion">7888 Marathon Dr suite K</span></div>
-            <div class="pl-meta-item"><strong>Fecha:</strong> <span id="docFecha">2025-12-23</span></div>
-            <div class="pl-meta-item"><strong>Ciudad / País:</strong> <span id="docCiudadPais">Livermore, CA 94550 EE. UU.</span></div>
+            <div class="pl-meta-item"><strong>Fecha envio:</strong> <span id="docFecha">2025-12-23</span></div>
+            <div class="pl-meta-item"><strong>Código Postal:</strong> <span id="docCodigoPostal">94550</span></div>
             <div class="pl-meta-item"><strong>Teléfono:</strong> <span id="docTelefono">626-712 9449</span></div>
+            <div class="pl-meta-item"><strong>Ciudad / País:</strong> <span id="docCiudadPais">Livermore, CA, EE. UU.</span></div>
         </div>
 
         <table class="pl-table">
@@ -270,18 +278,18 @@
             <strong>📌 NOTAS LOGÍSTICAS:</strong>
             <ul>
                 <li><strong>Estiba Plástica:</strong> Se suma una constante de <strong>7.0 kg</strong> de tara por cada estiba plástica al peso bruto total.</li>
-                <li><strong>Tara por Caja:</strong> Se contemplan <strong>1.04 kg</strong> de tara de empaque.</li>
+                <li><strong>Tara por Caja:</strong> Se contemplan <strong>0.78 kg</strong> de tara de caja de cartón por cada caja despachada.</li>
             </ul>
         </div>
 
         <div class="pl-footer">
             <div>
-                <strong>Documento Generado por:</strong> Sistema Logístico Macrolab S.A.S.<br>
+                <strong>Documento Generado por:</strong> Sistema Logístico Macrolab Asociados S.A.S.<br>
                 <strong>Estado:</strong> Aprobado para Despacho
             </div>
             <div class="signature-box">
                 <div class="signature-line">Firma Autorizada Exportaciones</div>
-                Macrolab S.A.S.
+                Macrolab Asociados S.A.S.
             </div>
         </div>
     </div>
@@ -431,6 +439,7 @@
         document.getElementById("docEmpresa").innerText = document.getElementById("empresa").value || "-";
         document.getElementById("docFactura").innerText = document.getElementById("factura").value || "-";
         document.getElementById("docDireccion").innerText = document.getElementById("direccion").value || "-";
+        document.getElementById("docCodigoPostal").innerText = document.getElementById("codigo_postal").value || "-";
         document.getElementById("docFecha").innerText = document.getElementById("fecha").value || "-";
         document.getElementById("docCiudadPais").innerText = document.getElementById("ciudad_pais").value || "-";
         document.getElementById("docTelefono").innerText = document.getElementById("telefono").value || "-";
