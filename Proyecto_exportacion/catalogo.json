@@ -1,0 +1,44 @@
+{
+    "PT0368": {
+        "nombre": "DENTAL FLOSS MENTA 5 YRDS X 2880 UND",
+        "unid_caja": 2880,
+        "peso_caja_neto": 11.16,
+        "peso_caja_bruto": 11.94
+    },
+    "PT0390": {
+        "nombre": "SEDA DENTAL UKELELE 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 1.06,
+        "peso_caja_bruto": 1.15
+    },
+    "PT0391": {
+        "nombre": "SEDA DENTAL UKELELE TUTTI 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 0.97,
+        "peso_caja_bruto": 1.06
+    },
+    "PT0392": {
+        "nombre": "SEDA DENTAL UKELELE MENTA 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0393": {
+        "nombre": "SEDA DENTAL UKELELE TUTTI 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0394": {
+        "nombre": "SEDA DENTAL UKELELE CANELA 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0395": {
+        "nombre": "SEDA DENTAL UKELELE CANELA 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 0.97,
+        "peso_caja_bruto": 1.06
+    }
+}
