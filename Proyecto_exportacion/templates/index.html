@@ -41,7 +41,6 @@
         .btn { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 12.5px; cursor: pointer; text-align: center; }
         .btn-primary { background: #1F4E78; color: white; }
         .btn-pdf { background: #c0392b; color: white; }
-        .btn-pdf:hover { background: #a93226; }
 
         .packing-list-panel { flex: 1.6; min-width: 600px; background: #ffffff; border-radius: 10px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #d9d9d9; height: auto !important; overflow: visible !important; }
         .pl-header { border-bottom: 3px solid #1F4E78; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -49,7 +48,7 @@
         .pl-company p { margin: 2px 0 0 0; font-size: 11px; color: #595959; }
         .pl-badge { background: #1F4E78; color: white; padding: 6px 12px; font-size: 12px; font-weight: bold; border-radius: 4px; }
 
-        .pl-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 15px; font-size: 11px; line-height: 1.4; background: #f8f9fa; padding: 14px 15px; border-radius: 6px; border: 1px solid #e9ecef; margin-bottom: 15px; height: auto !important; overflow: visible !important; }
+        .pl-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 15px; font-size: 11px; line-height: 1.4; background: #f8f9fa; padding: 14px 15px; border-radius: 6px; border: 1px solid #e9ecef; margin-bottom: 15px; }
         .pl-meta-item { min-height: 18px; display: flex; align-items: center; }
         .pl-meta-item strong { color: #1F4E78; margin-right: 5px; }
 
@@ -77,14 +76,13 @@
 <body>
 
 <div class="app-title">
-    <h1> MACROLAB ASOCIADOS S.A.S. — SISTEMA DE EXPORTACIÓN </h1>
-    <p> Generador de Lista de Empaque por Palet </p>
+    <h1>MACROLAB ASOCIADOS S.A.S. — SISTEMA DE EXPORTACIÓN</h1>
+    <p>Generador de Lista de Empaque</p>
 </div>
 
 <div class="grid-container">
     <div class="calculator-panel">
         
-        <!-- MÓDULO PARA CREAR NUEVAS REFERENCIAS -->
         <div class="panel-header" style="background: #27ae60; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleNuevoProducto()">
             <span>⚙️ Registros de Catálogo</span>
             <span id="toggleIcon">➕ Crear Referencia</span>
@@ -93,34 +91,34 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="newSku">Código (SKU):</label>
-                    <input type="text" id="newSku" placeholder="Ej: PT0369">
+                    <input type="text" id="newSku" placeholder="Ej: PT0396">
                 </div>
                 <div class="form-group" style="flex: 2;">
                     <label for="newNombre">Nombre / Descripción:</label>
-                    <input type="text" id="newNombre" placeholder="Ej: DENTAL FLOSS MENTA 5 YRDS">
+                    <input type="text" id="newNombre" placeholder="Ej: SEDA DENTAL UKELELE...">
                 </div>
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="newUnidCaja">Unidades/Caja:</label>
-                    <input type="number" id="newUnidCaja" value="2880">
+                    <input type="number" id="newUnidCaja" value="10">
                 </div>
                 <div class="form-group">
                     <label for="newPesoNeto">P. Neto/Caja (kg):</label>
-                    <input type="number" step="0.01" id="newPesoNeto" value="11.16">
+                    <input type="number" step="0.01" id="newPesoNeto" value="0.97">
                 </div>
                 <div class="form-group">
                     <label for="newTaraCaja">Tara Caja (kg):</label>
-                    <input type="number" step="0.01" id="newTaraCaja" value="0.78">
+                    <input type="number" step="0.001" id="newTaraCaja" value="0.0865">
                 </div>
             </div>
             <button class="btn-add" style="background: #1F4E78; margin-bottom:0;" onclick="guardarNuevaReferencia()">💾 GUARDAR EN CATÁLOGO</button>
         </div>
 
-        <div class="panel-header">📦 Agregar Referencias al Palet</div>
+        <div class="panel-header">📦 Agregar Referencias</div>
         <div class="form-row">
             <div class="form-group" style="flex: 1;">
-                <label for="palletNo">N° Palet:</label>
+                <label for="palletNo">N° Palet / Empaque:</label>
                 <input type="number" id="palletNo" value="1" min="1">
             </div>
             <div class="form-group" style="flex: 2;">
@@ -132,28 +130,28 @@
         <div class="form-row">
             <div class="form-group">
                 <label for="cantidad">Cantidad (Unidades):</label>
-                <input type="number" id="cantidad" value="28800" min="1">
+                <input type="number" id="cantidad" value="500" min="1">
             </div>
             <div class="form-group">
                 <label for="lote">N° Lote:</label>
-                <input type="text" id="lote" value="2506700">
+                <input type="text" id="lote" value="2608049">
             </div>
         </div>
 
         <div class="form-row">
             <div class="form-group">
                 <label for="po">N° Orden (PO):</label>
-                <input type="text" id="po" value="5359">
+                <input type="text" id="po" value="15643">
             </div>
             <div class="form-group">
                 <label for="expiry">Fecha Vencimiento:</label>
-                <input type="text" id="expiry" value="2027-12-31">
+                <input type="text" id="expiry" value="23-JUN-2031">
             </div>
         </div>
 
         <div class="form-group">
-            <label for="medidas">Medidas Palet (cm):</label>
-            <input type="text" id="medidas" value="100*120*140">
+            <label for="medidas">Medidas (cm):</label>
+            <input type="text" id="medidas" value="100*120*115">
         </div>
 
         <button class="btn-add" onclick="agregarProducto()">➕ AGREGAR REFERENCIA AL DOCUMENTO</button>
@@ -162,7 +160,7 @@
         <table class="added-items-table">
             <thead>
                 <tr>
-                    <th>Palet</th>
+                    <th>Empaque</th>
                     <th>Código</th>
                     <th>Unidades</th>
                     <th>Lote</th>
@@ -173,43 +171,54 @@
         </table>
 
         <div class="panel-header" style="background: #2f5597;">📄 Datos del Documento</div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tipoEnvio">Método de Envío / Empaque:</label>
+                <select id="tipoEnvio" onchange="calcularBackend()" style="font-weight: bold; color: #1F4E78;">
+                    <option value="pallet">Palletized (Estibas)</option>
+                    <option value="paquete">Paquetes / Cajas Sueltas</option>
+                </select>
+            </div>
+        </div>
+
         <div class="form-row">
             <div class="form-group">
                 <label for="factura">N° Factura:</label>
-                <input type="text" id="factura" value="EXP-2025-12" oninput="actualizarMetadatos()">
+                <input type="text" id="factura" value="EXP-2026-08" oninput="actualizarMetadatos()">
             </div>
             <div class="form-group">
-                <label for="fecha">Fecha Envio:</label>
-                <input type="date" id="fecha" value="2025-12-23" onchange="actualizarMetadatos()">
+                <label for="fecha">Fecha:</label>
+                <input type="text" id="fecha" value="AGOSTO/24 /2026" oninput="actualizarMetadatos()">
             </div>
         </div>
 
         <div class="form-row">
             <div class="form-group">
                 <label for="empresa">Empresa Cliente:</label>
-                <input type="text" id="empresa" value="PERISCOPE ENTERPRISES, INC. / NIMBUS DENTAL" oninput="actualizarMetadatos()">
+                <input type="text" id="empresa" value="IMPORTACIONES HERCOP EIRL" oninput="actualizarMetadatos()">
             </div>
             <div class="form-group">
                 <label for="telefono">Teléfono:</label>
-                <input type="text" id="telefono" value="626-712 9449" oninput="actualizarMetadatos()">
+                <input type="text" id="telefono" value="51 946 533 561" oninput="actualizarMetadatos()">
             </div>
         </div>
 
         <div class="form-row">
             <div class="form-group" style="flex: 2;">
                 <label for="direccion">Dirección:</label>
-                <input type="text" id="direccion" value="7888 Marathon Dr suite K" oninput="actualizarMetadatos()">
+                <input type="text" id="direccion" value="JR RUFINO TORRICO 634" oninput="actualizarMetadatos()">
             </div>
             <div class="form-group" style="flex: 1;">
                 <label for="codigo_postal">Código Postal:</label>
-                <input type="text" id="codigo_postal" value="94550" oninput="actualizarMetadatos()">
+                <input type="text" id="codigo_postal" value="15001" oninput="actualizarMetadatos()">
             </div>
         </div>
 
         <div class="form-row">
             <div class="form-group">
                 <label for="ciudad_pais">Ciudad y País:</label>
-                <input type="text" id="ciudad_pais" value="Livermore, CA, EE. UU." oninput="actualizarMetadatos()">
+                <input type="text" id="ciudad_pais" value="LIMA - PERU" oninput="actualizarMetadatos()">
             </div>
         </div>
 
@@ -236,19 +245,19 @@
         </div>
 
         <div class="pl-meta-grid">
-            <div class="pl-meta-item"><strong>Empresa Cliente:</strong> <span id="docEmpresa">PERISCOPE ENTERPRISES, INC. / NIMBUS DENTAL</span></div>
-            <div class="pl-meta-item"><strong>N° Factura:</strong> <span id="docFactura">EXP-2025-12</span></div>
-            <div class="pl-meta-item"><strong>Dirección:</strong> <span id="docDireccion">7888 Marathon Dr suite K</span></div>
-            <div class="pl-meta-item"><strong>Fecha envio:</strong> <span id="docFecha">2025-12-23</span></div>
-            <div class="pl-meta-item"><strong>Código Postal:</strong> <span id="docCodigoPostal">94550</span></div>
-            <div class="pl-meta-item"><strong>Teléfono:</strong> <span id="docTelefono">626-712 9449</span></div>
-            <div class="pl-meta-item"><strong>Ciudad / País:</strong> <span id="docCiudadPais">Livermore, CA, EE. UU.</span></div>
+            <div class="pl-meta-item"><strong>Empresa Cliente:</strong> <span id="docEmpresa">IMPORTACIONES HERCOP EIRL</span></div>
+            <div class="pl-meta-item"><strong>N° Factura:</strong> <span id="docFactura">EXP-2026-08</span></div>
+            <div class="pl-meta-item"><strong>Dirección:</strong> <span id="docDireccion">JR RUFINO TORRICO 634</span></div>
+            <div class="pl-meta-item"><strong>Fecha:</strong> <span id="docFecha">AGOSTO/24 /2026</span></div>
+            <div class="pl-meta-item"><strong>Código Postal:</strong> <span id="docCodigoPostal">15001</span></div>
+            <div class="pl-meta-item"><strong>Teléfono:</strong> <span id="docTelefono">51 946 533 561</span></div>
+            <div class="pl-meta-item"><strong>Ciudad / País:</strong> <span id="docCiudadPais">LIMA - PERU</span></div>
         </div>
 
         <table class="pl-table">
             <thead>
                 <tr>
-                    <th>Palet</th>
+                    <th>Empaque</th>
                     <th>Código</th>
                     <th>Descripción</th>
                     <th>Unidades</th>
@@ -276,10 +285,7 @@
 
         <div class="pl-notes">
             <strong>📌 NOTAS LOGÍSTICAS:</strong>
-            <ul>
-                <li><strong>Estiba Plástica:</strong> Se suma una constante de <strong>7.0 kg</strong> de tara por cada estiba plástica al peso bruto total.</li>
-                <li><strong>Tara por Caja:</strong> Se contemplan <strong>0.78 kg</strong> de tara de caja de cartón por cada caja despachada.</li>
-            </ul>
+            <ul></ul>
         </div>
 
         <div class="pl-footer">
@@ -297,7 +303,8 @@
 
 <script>
     let itemsEnLista = [
-        { id: 1, pallet_no: 1, sku: "PT0368", unidades: 28800, lote: "2506700", po: "5359", expiry: "2027-12-31", medidas: "100*120*140" }
+        { id: 1, pallet_no: 1, sku: "PT0390", unidades: 500, lote: "2608049", po: "15643", expiry: "23-JUN-2031", medidas: "100*120*115" },
+        { id: 2, pallet_no: 1, sku: "PT0391", unidades: 500, lote: "2608051", po: "15643", expiry: "02-JUL-2031", medidas: "100*120*115" }
     ];
     let datosCalculados = { items: [], totales: {} };
 
@@ -332,7 +339,7 @@
         const nombre = document.getElementById("newNombre").value.trim();
         const unid_caja = parseInt(document.getElementById("newUnidCaja").value) || 0;
         const peso_caja_neto = parseFloat(document.getElementById("newPesoNeto").value) || 0;
-        const tara_caja = parseFloat(document.getElementById("newTaraCaja").value) || 0.78;
+        const tara_caja = parseFloat(document.getElementById("newTaraCaja").value) || 0;
 
         if (!sku || !nombre || unid_caja <= 0) {
             return alert("Por favor completa los campos correctamente.");
@@ -377,10 +384,11 @@
     }
 
     async function calcularBackend() {
+        const tipo_envio = document.getElementById("tipoEnvio").value;
         const res = await fetch('/api/calcular', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items: itemsEnLista })
+            body: JSON.stringify({ items: itemsEnLista, tipo_envio: tipo_envio })
         });
         datosCalculados = await res.json();
         renderizarUI();
@@ -392,7 +400,7 @@
         datosCalculados.items.forEach(item => {
             bodyCalc.innerHTML += `
                 <tr>
-                    <td><strong>P-${item.pallet_no}</strong></td>
+                    <td><strong>#${item.pallet_no}</strong></td>
                     <td>${item.sku}</td>
                     <td>${item.unidades.toLocaleString()}</td>
                     <td>${item.lote}</td>
@@ -431,6 +439,19 @@
         document.getElementById("kpiCajas").innerText = t.cajas || 0;
         document.getElementById("kpiPalets").innerText = t.total_pallets || 0;
         document.getElementById("kpiPesoBruto").innerText = (t.peso_bruto || 0).toFixed(2);
+
+        const notasDiv = document.querySelector(".pl-notes ul");
+        if (datosCalculados.tipo_envio === "pallet") {
+            notasDiv.innerHTML = `
+                <li><strong>Estiba + Protección Externa:</strong> Se contemplan <strong>7.5 kg</strong> de tara total por pallet (7.0 kg estiba plástica + 0.5 kg de vinipel y esquineros de cartón).</li>
+                <li><strong>Tara por Caja:</strong> Se consideran las taras específicas de empaque (86.5g para referencias 400M / 77.0g para referencias 50M).</li>
+            `;
+        } else {
+            notasDiv.innerHTML = `
+                <li><strong>Despacho por Paquetes:</strong> Envío en cajas sueltas / paquetes (Sin tara de estiba ni esquineros aplicados).</li>
+                <li><strong>Tara por Caja:</strong> Se consideran las taras específicas de empaque según la referencia.</li>
+            `;
+        }
 
         actualizarMetadatos();
     }

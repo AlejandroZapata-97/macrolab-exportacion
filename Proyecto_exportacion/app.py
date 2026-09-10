@@ -1,24 +1,11 @@
 import json
 import os
-import sys
-import webbrowser
-from threading import Timer
 from flask import Flask, render_template, request, jsonify
 
-# Configuración de rutas para ejecutable (PyInstaller)
-if getattr(sys, 'frozen', False):
-    # Si corre desde el .exe
-    BASE_DIR = sys._MEIPASS
-    EXE_DIR = os.path.dirname(sys.executable)
-else:
-    # Si corre en modo desarrollo
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    EXE_DIR = BASE_DIR
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CATALOGO_FILE = os.path.join(BASE_DIR, 'catalogo.json')
 
 app = Flask(__name__, template_folder=os.path.join(BASE_DIR, 'templates'))
-
-# El catálogo se guardará en la carpeta del ejecutable para no perder datos
-CATALOGO_FILE = os.path.join(EXE_DIR, 'catalogo.json')
 
 DEFAULT_CATALOGO = {
     "PT0368": {
@@ -26,6 +13,42 @@ DEFAULT_CATALOGO = {
         "unid_caja": 2880,
         "peso_caja_neto": 11.16,
         "peso_caja_bruto": 11.94
+    },
+    "PT0390": {
+        "nombre": "SEDA DENTAL UKELELE MENTA 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 0.97,
+        "peso_caja_bruto": 1.06
+    },
+    "PT0391": {
+        "nombre": "SEDA DENTAL UKELELE TUTTI 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 0.97,
+        "peso_caja_bruto": 1.06
+    },
+    "PT0392": {
+        "nombre": "SEDA DENTAL UKELELE MENTA 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0393": {
+        "nombre": "SEDA DENTAL UKELELE TUTTI 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0394": {
+        "nombre": "SEDA DENTAL UKELELE CANELA 50M PERU",
+        "unid_caja": 24,
+        "peso_caja_neto": 0.54,
+        "peso_caja_bruto": 0.62
+    },
+    "PT0395": {
+        "nombre": "SEDA DENTAL UKELELE CANELA 400M PERU",
+        "unid_caja": 10,
+        "peso_caja_neto": 0.97,
+        "peso_caja_bruto": 1.06
     }
 }
 
@@ -58,7 +81,7 @@ def agregar_referencia():
     nombre = data.get("nombre", "").strip()
     unid_caja = int(data.get("unid_caja", 0))
     peso_neto = float(data.get("peso_caja_neto", 0.0))
-    tara_caja = float(data.get("tara_caja", 0.78))
+    tara_caja = float(data.get("tara_caja", 0.0))
     
     if not sku or not nombre or unid_caja <= 0:
         return jsonify({"success": False, "error": "Campos incompletos o inválidos"}), 400
@@ -77,6 +100,7 @@ def agregar_referencia():
 def calcular():
     data = request.json
     raw_items = data.get("items", [])
+    tipo_envio = data.get("tipo_envio", "pallet")
     catalogo = cargar_catalogo()
     
     items_calculados = []
@@ -112,24 +136,28 @@ def calcular():
             "peso_bruto": round(peso_bruto, 2)
         })
 
-    tara_estibas = len(pallets_set) * 7.0
+    if tipo_envio == "pallet":
+        # 7.0 kg (estiba) + 0.5 kg (vinipel + esquineros) = 7.5 kg por pallet
+        tara_estibas = len(pallets_set) * 7.5
+        total_pallets = len(pallets_set)
+    else:
+        tara_estibas = 0.0
+        total_pallets = 0
+
     tot_peso_bruto_final = tot_peso_bruto + tara_estibas
 
     return jsonify({
         "items": items_calculados,
+        "tipo_envio": tipo_envio,
         "totales": {
             "unidades": tot_unidades,
             "cajas": tot_cajas,
-            "total_pallets": len(pallets_set),
+            "total_pallets": total_pallets,
             "peso_neto": round(tot_peso_neto, 2),
             "peso_bruto": round(tot_peso_bruto_final, 2)
         }
     })
 
-def abrir_navegador():
-    webbrowser.open_new('http://127.0.0.1:5000/')
-
 if __name__ == "__main__":
-    # Toma el puerto que le asigna Render automáticamente o 5000 por defecto
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, debug=False)
