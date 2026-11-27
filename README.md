@@ -2,6 +2,8 @@
 
 Aplicación web Flask con catálogo persistente en PostgreSQL y protección de acceso por clave. `render.yaml` define el servicio web y la base de datos en la misma región. El catálogo de inicio carga las 32 referencias incluidas en `catalogo.json`.
 
+Desde **Registros de Catálogo** puedes crear referencias o seleccionar una existente para editar su descripción, unidades por caja, peso neto y tara. El SKU identifica la referencia y se mantiene fijo en la edición.
+
 ## Desplegar
 
 1. Sube este proyecto a un repositorio privado de GitHub. No subas `.venv`, `dist`, `build`, `data` ni archivos de base de datos; `.gitignore` ya los excluye.

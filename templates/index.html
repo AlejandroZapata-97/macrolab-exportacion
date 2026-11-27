@@ -91,6 +91,14 @@
         </div>
         <div id="formNuevoProducto" style="display: none; background: #f8f9fa; padding: 12px; border-radius: 6px; border: 1px solid #dcdcdc; margin-bottom: 15px;">
             <div class="form-row">
+                <button type="button" class="btn btn-primary" style="padding:8px;" onclick="cambiarModoCatalogo('crear')">➕ Nueva referencia</button>
+                <button type="button" class="btn" style="padding:8px; background:#e2e8f0; color:#1F4E78;" onclick="cambiarModoCatalogo('editar')">✏️ Editar referencia</button>
+            </div>
+            <div id="selectorEdicion" class="form-group" style="display:none;">
+                <label for="referenciaEditar">Referencia del catálogo:</label>
+                <select id="referenciaEditar" onchange="cargarReferenciaEdicion()"></select>
+            </div>
+            <div class="form-row">
                 <div class="form-group">
                     <label for="newSku">Código (SKU):</label>
                     <input type="text" id="newSku" placeholder="Ej: PT0369">
@@ -114,7 +122,7 @@
                     <input type="number" step="0.01" id="newTaraCaja" value="0.78">
                 </div>
             </div>
-            <button class="btn-add" style="background: #1F4E78; margin-bottom:0;" onclick="guardarNuevaReferencia()">💾 GUARDAR EN CATÁLOGO</button>
+            <button id="btnGuardarReferencia" class="btn-add" style="background: #1F4E78; margin-bottom:0;" onclick="guardarReferencia()">💾 GUARDAR EN CATÁLOGO</button>
         </div>
 
         <div class="panel-header">📦 Agregar Referencias al Palet / Bulto</div>
@@ -344,6 +352,8 @@
         { id: 'item-1', tipo_empaque: "Pallet", pallet_no: 1, sku: "PT0368", nombre: "SEDA DENTAL NIMBUS MENTA 5 YD", unidades: 28800, lote: "2506700", po: "5359", expiry: "2027-12-31", medidas: "100*120*140", peso_extra: 1.5 }
     ];
     let datosCalculados = { items: [], totales: {} };
+    let catalogoActual = { ...catalogoInicial };
+    let modoCatalogo = 'crear';
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -364,6 +374,7 @@
         } catch (e) {
             console.error("Error al cargar catálogo remoto, usando catálogo precargado:", e);
         }
+        catalogoActual = catalogo;
 
         const select = document.getElementById('producto');
         select.innerHTML = '';
@@ -373,6 +384,17 @@
             opt.textContent = `${sku} - ${p.nombre}`;
             select.appendChild(opt);
         }
+        const selectorEdicion = document.getElementById('referenciaEditar');
+        const skuSeleccionado = selectorEdicion.value;
+        selectorEdicion.innerHTML = '';
+        for (const [sku, p] of Object.entries(catalogo).sort(([a], [b]) => a.localeCompare(b))) {
+            const opt = document.createElement('option');
+            opt.value = sku;
+            opt.textContent = `${sku} - ${p.nombre}`;
+            selectorEdicion.appendChild(opt);
+        }
+        if (catalogo[skuSeleccionado]) selectorEdicion.value = skuSeleccionado;
+        if (modoCatalogo === 'editar') cargarReferenciaEdicion();
         if (select.options.length > 0) {
             select.selectedIndex = 0;
         }
@@ -391,34 +413,70 @@
         }
     }
 
-    async function guardarNuevaReferencia() {
+    function cambiarModoCatalogo(modo) {
+        modoCatalogo = modo;
+        const editando = modo === 'editar';
+        document.getElementById('selectorEdicion').style.display = editando ? 'block' : 'none';
+        document.getElementById('newSku').readOnly = editando;
+        document.getElementById('btnGuardarReferencia').textContent = editando
+            ? '💾 GUARDAR CAMBIOS' : '💾 GUARDAR EN CATÁLOGO';
+        if (editando) cargarReferenciaEdicion();
+        else {
+            document.getElementById('newSku').value = '';
+            document.getElementById('newNombre').value = '';
+            document.getElementById('newUnidCaja').value = 2880;
+            document.getElementById('newPesoNeto').value = 11.16;
+            document.getElementById('newTaraCaja').value = 0.78;
+        }
+    }
+
+    function cargarReferenciaEdicion() {
+        const sku = document.getElementById('referenciaEditar').value;
+        const producto = catalogoActual[sku];
+        if (!producto) return;
+        document.getElementById('newSku').value = sku;
+        document.getElementById('newNombre').value = producto.nombre;
+        document.getElementById('newUnidCaja').value = producto.unid_caja;
+        document.getElementById('newPesoNeto').value = producto.peso_caja_neto;
+        document.getElementById('newTaraCaja').value = producto.tara_caja;
+    }
+
+    async function guardarReferencia() {
         const sku = document.getElementById("newSku").value.trim();
         const nombre = document.getElementById("newNombre").value.trim();
-        const unid_caja = parseInt(document.getElementById("newUnidCaja").value) || 0;
-        const peso_caja_neto = parseFloat(document.getElementById("newPesoNeto").value) || 0;
-        const tara_caja = parseFloat(document.getElementById("newTaraCaja").value) || 0.78;
+        const unid_caja = Number.parseInt(document.getElementById("newUnidCaja").value, 10) || 0;
+        const peso_caja_neto = Number.parseFloat(document.getElementById("newPesoNeto").value);
+        const tara_caja = Number.parseFloat(document.getElementById("newTaraCaja").value);
 
-        if (!sku || !nombre || unid_caja <= 0) {
-            return alert("Por favor completa los campos correctamente.");
+        if (!sku || !nombre || unid_caja <= 0 || !Number.isFinite(peso_caja_neto)
+            || peso_caja_neto < 0 || !Number.isFinite(tara_caja) || tara_caja < 0) {
+            return alert("Completa todos los campos con valores válidos.");
         }
 
-        catalogoInicial[sku] = { nombre, unid_caja, peso_caja_neto, tara_caja };
-
         try {
-            await fetch('/api/catalogo/agregar', {
-                method: 'POST',
+            const editando = modoCatalogo === 'editar';
+            const endpoint = editando
+                ? `/api/catalogo/${encodeURIComponent(sku)}` : '/api/catalogo/agregar';
+            const res = await fetch(endpoint, {
+                method: editando ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sku, nombre, unid_caja, peso_caja_neto, tara_caja })
             });
+            const result = await res.json();
+            if (!res.ok) throw new Error(result.error || 'No se pudo guardar la referencia.');
+            catalogoInicial[sku] = result.producto;
+            alert(editando ? `Referencia ${sku} actualizada.` : `Referencia ${sku} registrada.`);
+            await inicializar();
+            if (!editando) {
+                document.getElementById("newSku").value = "";
+                document.getElementById("newNombre").value = "";
+                document.getElementById("newUnidCaja").value = 2880;
+                document.getElementById("newPesoNeto").value = 11.16;
+                document.getElementById("newTaraCaja").value = 0.78;
+            }
         } catch (e) {
-            console.log("Servidor local no disponible, guardando en memoria local.");
+            alert(e.message || "No se pudo conectar con el servidor. Los cambios no se guardaron.");
         }
-
-        alert(`Referencia ${sku} registrada correctamente.`);
-        document.getElementById("newSku").value = "";
-        document.getElementById("newNombre").value = "";
-        toggleNuevoProducto();
-        await inicializar();
     }
 
     async function agregarProducto() {

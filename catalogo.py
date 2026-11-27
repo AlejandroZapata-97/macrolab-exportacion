@@ -75,3 +75,12 @@ class Catalogo:
         with closing(self._connect()) as db, db:
             db.execute(self._sql(sql), (sku.upper(), nombre, unid_caja, peso_caja_neto, tara_caja))
         return self.obtener_producto(sku)
+
+    def actualizar_referencia(self, sku, nombre, unid_caja, peso_caja_neto, tara_caja=0.78):
+        sql = """UPDATE catalogo SET nombre=?, unid_caja=?, peso_caja_neto=?, tara_caja=?
+            WHERE sku=?"""
+        with closing(self._connect()) as db, db:
+            result = db.execute(self._sql(sql), (nombre, unid_caja, peso_caja_neto, tara_caja, sku.upper()))
+            if result.rowcount == 0:
+                return None
+        return self.obtener_producto(sku)

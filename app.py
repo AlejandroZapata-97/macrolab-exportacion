@@ -35,22 +35,42 @@ def get_catalogo():
     return jsonify(cat.obtener_todos())
 
 
+def leer_datos_referencia(data):
+    sku = str(data.get("sku", "")).strip().upper()
+    nombre = str(data.get("nombre", "")).strip()
+    unid_caja = int(data.get("unid_caja", 0))
+    peso_neto = float(data.get("peso_caja_neto", 0))
+    tara = float(data.get("tara_caja", 0.78))
+    if not sku or len(sku) > 40 or not nombre or len(nombre) > 250:
+        raise ValueError
+    if unid_caja <= 0 or peso_neto < 0 or tara < 0:
+        raise ValueError
+    return sku, nombre, unid_caja, peso_neto, tara
+
+
 @app.route("/api/catalogo/agregar", methods=["POST"])
 def agregar_referencia():
     data = request.get_json(silent=True) or {}
     try:
-        sku = str(data.get("sku", "")).strip().upper()
-        nombre = str(data.get("nombre", "")).strip()
-        unid_caja = int(data.get("unid_caja", 0))
-        peso_neto = float(data.get("peso_caja_neto", 0))
-        tara = float(data.get("tara_caja", 0.78))
-        if not sku or len(sku) > 40 or not nombre or len(nombre) > 250:
-            raise ValueError
-        if unid_caja <= 0 or peso_neto < 0 or tara < 0:
-            raise ValueError
+        sku, nombre, unid_caja, peso_neto, tara = leer_datos_referencia(data)
     except (TypeError, ValueError, OverflowError):
         return jsonify({"success": False, "error": "Datos de referencia inválidos"}), 400
     producto = cat.agregar_referencia(sku, nombre, unid_caja, peso_neto, tara)
+    return jsonify({"success": True, "producto": producto, "catalogo": cat.obtener_todos()})
+
+
+@app.route("/api/catalogo/<sku>", methods=["PUT"])
+def editar_referencia(sku):
+    data = request.get_json(silent=True) or {}
+    try:
+        codigo, nombre, unid_caja, peso_neto, tara = leer_datos_referencia(data)
+    except (TypeError, ValueError, OverflowError):
+        return jsonify({"success": False, "error": "Datos de referencia inválidos"}), 400
+    if codigo != sku.strip().upper():
+        return jsonify({"success": False, "error": "No se puede cambiar el SKU desde la edición"}), 400
+    producto = cat.actualizar_referencia(codigo, nombre, unid_caja, peso_neto, tara)
+    if producto is None:
+        return jsonify({"success": False, "error": "Referencia no encontrada"}), 404
     return jsonify({"success": True, "producto": producto, "catalogo": cat.obtener_todos()})
 
 
