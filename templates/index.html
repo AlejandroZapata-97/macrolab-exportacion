@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macrolab Asociados S.A.S. - Sistema de Exportación</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .app-title { text-align: center; margin-bottom: 20px; color: #1F4E78; }
+        .app-title h1 { margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+        .app-title p { margin: 4px 0 0 0; color: #595959; font-size: 13px; }
+
+        .grid-container { display: flex; gap: 20px; max-width: 1600px; margin: 0 auto; align-items: flex-start; }
+
+        .calculator-panel { flex: 1; min-width: 440px; background: #ffffff; border-radius: 10px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #d9d9d9; }
+        .panel-header { background: #1F4E78; color: white; padding: 10px 14px; border-radius: 6px; font-weight: bold; font-size: 14px; margin-bottom: 12px; }
+
+        .form-row { display: flex; gap: 10px; margin-bottom: 8px; }
+        .form-group { flex: 1; margin-bottom: 8px; }
+        .form-group label { display: block; font-weight: 600; font-size: 11px; color: #1F4E78; margin-bottom: 3px; }
+        .form-group input, .form-group select { width: 100%; padding: 7px 9px; border: 1.5px solid #b0c4de; border-radius: 5px; font-size: 12px; outline: none; }
+
+        .btn-add { width: 100%; background: #27ae60; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 15px; }
+        .btn-add:hover { background: #1e8449; }
+
+        .added-items-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 15px; }
+        .added-items-table th { background: #f1f5f9; color: #1F4E78; padding: 6px; border-bottom: 2px solid #cbd5e1; text-align: center; }
+        .added-items-table td { padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: center; }
+        .btn-delete { background: #e74c3c; color: white; border: none; padding: 3px 7px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 11px; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
+        .kpi-card { background: #e2efda; border: 1px solid #a8d08d; border-radius: 6px; padding: 8px; text-align: center; }
+        .kpi-card.highlight { background: #d9e1f2; border-color: #8ea9db; }
+        .kpi-label { font-size: 9px; color: #375623; font-weight: bold; text-transform: uppercase; }
+        .kpi-card.highlight .kpi-label { color: #1F4E78; }
+        .kpi-val { font-size: 14px; font-weight: bold; color: #1f4e78; margin-top: 2px; }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 12.5px; cursor: pointer; text-align: center; }
+        .btn-primary { background: #1F4E78; color: white; }
+        .btn-pdf { background: #c0392b; color: white; }
+        .btn-pdf:hover { background: #a93226; }
+
+        .packing-list-panel { flex: 1.6; min-width: 600px; background: #ffffff; border-radius: 10px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #d9d9d9; height: auto !important; overflow: visible !important; }
+        .pl-header { border-bottom: 3px solid #1F4E78; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .pl-company h2 { margin: 0; font-size: 20px; color: #1F4E78; }
+        .pl-company p { margin: 2px 0 0 0; font-size: 11px; color: #595959; }
+        .pl-badge { background: #1F4E78; color: white; padding: 6px 12px; font-size: 12px; font-weight: bold; border-radius: 4px; }
+
+        .pl-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 15px; font-size: 11px; line-height: 1.4; background: #f8f9fa; padding: 14px 15px; border-radius: 6px; border: 1px solid #e9ecef; margin-bottom: 15px; height: auto !important; overflow: visible !important; }
+        .pl-meta-item { min-height: 18px; display: flex; align-items: center; }
+        .pl-meta-item strong { color: #1F4E78; margin-right: 5px; }
+
+        .pl-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 12px; }
+        .pl-table th { background: #1F4E78; color: white; padding: 7px 4px; text-align: center; font-size: 10px; }
+        .pl-table td { padding: 6px 4px; border-bottom: 1px solid #e0e0e0; text-align: center; }
+        .pl-table tr.total-row { background: #e2efda; font-weight: bold; color: #375623; }
+
+        .pl-notes { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px; font-size: 10.5px; color: #665c00; border-radius: 0 4px 4px 0; margin-top: 15px; }
+        .pl-notes ul { margin: 4px 0 0 15px; padding: 0; }
+
+        .pl-footer { margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 12px; border-top: 1px dashed #ccc; font-size: 10.5px; }
+        .signature-box { text-align: center; width: 200px; }
+        .signature-line { border-top: 1px solid #333; margin-top: 30px; padding-top: 4px; font-weight: bold; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .app-title, .calculator-panel { display: none !important; }
+            .grid-container { display: block; }
+            .packing-list-panel { width: 100% !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+            @page { margin: 10mm; size: A4 landscape; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-title">
+    <h1> MACROLAB ASOCIADOS S.A.S. — SISTEMA DE EXPORTACIÓN </h1>
+    <p> Generador de Lista de Empaque por Palet </p>
+</div>
+
+<div class="grid-container">
+    <div class="calculator-panel">
+        
+        <!-- MÓDULO PARA CREAR NUEVAS REFERENCIAS -->
+        <div class="panel-header" style="background: #27ae60; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleNuevoProducto()">
+            <span>⚙️ Registros de Catálogo</span>
+            <span id="toggleIcon">➕ Crear Referencia</span>
+        </div>
+        <div id="formNuevoProducto" style="display: none; background: #f8f9fa; padding: 12px; border-radius: 6px; border: 1px solid #dcdcdc; margin-bottom: 15px;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="newSku">Código (SKU):</label>
+                    <input type="text" id="newSku" placeholder="Ej: PT0369">
+                </div>
+                <div class="form-group" style="flex: 2;">
+                    <label for="newNombre">Nombre / Descripción:</label>
+                    <input type="text" id="newNombre" placeholder="Ej: DENTAL FLOSS MENTA 5 YRDS">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="newUnidCaja">Unidades/Caja:</label>
+                    <input type="number" id="newUnidCaja" value="2880">
+                </div>
+                <div class="form-group">
+                    <label for="newPesoNeto">P. Neto/Caja (kg):</label>
+                    <input type="number" step="0.01" id="newPesoNeto" value="11.16">
+                </div>
+                <div class="form-group">
+                    <label for="newTaraCaja">Tara Caja (kg):</label>
+                    <input type="number" step="0.01" id="newTaraCaja" value="0.78">
+                </div>
+            </div>
+            <button class="btn-add" style="background: #1F4E78; margin-bottom:0;" onclick="guardarNuevaReferencia()">💾 GUARDAR EN CATÁLOGO</button>
+        </div>
+
+        <div class="panel-header">📦 Agregar Referencias al Palet / Bulto</div>
+        
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+                <label for="tipoEmpaque">Tipo de Empaque:</label>
+                <select id="tipoEmpaque">
+                    <option value="Pallet">Pallet</option>
+                    <option value="Empaquetado">Empaquetado</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="palletNo">N° Palet / Bulto:</label>
+                <input type="number" id="palletNo" value="1" min="1">
+            </div>
+            <div class="form-group" style="flex: 2;">
+                <label for="producto">Producto (Código):</label>
+                <select id="producto"></select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="cantidad">Cantidad (Unidades):</label>
+                <input type="number" id="cantidad" value="28800" min="1">
+            </div>
+            <div class="form-group">
+                <label for="lote">N° Lote:</label>
+                <input type="text" id="lote" value="2506700">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="po">N° Orden (PO):</label>
+                <input type="text" id="po" value="5359">
+            </div>
+            <div class="form-group">
+                <label for="expiry">Fecha Vencimiento:</label>
+                <input type="text" id="expiry" value="2027-12-31">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="medidas">Medidas (cm):</label>
+                <input type="text" id="medidas" value="100*120*140">
+            </div>
+            <div class="form-group">
+                <label for="pesoExtra">Peso Extra Stretch/Esquineros (kg):</label>
+                <input type="number" step="0.1" id="pesoExtra" value="1.5">
+            </div>
+        </div>
+
+        <button class="btn-add" onclick="agregarProducto()">➕ AGREGAR REFERENCIA AL DOCUMENTO</button>
+
+        <label style="font-size: 11px; font-weight: bold; color: #1F4E78;">Items Cargados:</label>
+        <table class="added-items-table">
+            <thead>
+                <tr>
+                    <th>Empaque</th>
+                    <th>N°</th>
+                    <th>Código</th>
+                    <th>Unidades</th>
+                    <th>Lote</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="listaItemsBody"></tbody>
+        </table>
+
+        <div class="panel-header" style="background: #2f5597;">📄 Datos del Documento</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="factura">N° Factura:</label>
+                <input type="text" id="factura" value="EXP-2025-12" oninput="actualizarMetadatos()">
+            </div>
+            <div class="form-group">
+                <label for="fecha">Fecha Envio:</label>
+                <input type="date" id="fecha" value="2025-12-23" onchange="actualizarMetadatos()">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="empresa">Empresa Cliente:</label>
+                <input type="text" id="empresa" value="PERISCOPE ENTERPRISES, INC. / NIMBUS DENTAL" oninput="actualizarMetadatos()">
+            </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" value="626-712 9449" oninput="actualizarMetadatos()">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" style="flex: 2;">
+                <label for="direccion">Dirección:</label>
+                <input type="text" id="direccion" value="7888 Marathon Dr suite K" oninput="actualizarMetadatos()">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="codigo_postal">Código Postal:</label>
+                <input type="text" id="codigo_postal" value="94550" oninput="actualizarMetadatos()">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="ciudad_pais">Ciudad y País:</label>
+                <input type="text" id="ciudad_pais" value="Livermore, CA, EE. UU." oninput="actualizarMetadatos()">
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">TOT. UNIDADES</div><div class="kpi-val" id="kpiUnidades">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">TOTAL CAJAS</div><div class="kpi-val" id="kpiCajas">0</div></div>
+            <div class="kpi-card highlight"><div class="kpi-label">TOTAL PALETS</div><div class="kpi-val" id="kpiPalets">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">P. BRUTO (KG)</div><div class="kpi-val" id="kpiPesoBruto">0.00</div></div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir Pantalla</button>
+            <button class="btn btn-pdf" onclick="descargarPDF()">📄 Descargar PDF</button>
+        </div>
+    </div>
+
+    <div class="packing-list-panel" id="packingListArea">
+        <div class="pl-header">
+            <div class="pl-company">
+                <h2>MACROLAB ASOCIADOS S.A.S.</h2>
+                <p>NIT: 890.937.997-1</p>
+            </div>
+            <div class="pl-badge">LISTA DE EMPAQUE</div>
+        </div>
+
+        <div class="pl-meta-grid">
+            <div class="pl-meta-item"><strong>Empresa Cliente:</strong> <span id="docEmpresa">PERISCOPE ENTERPRISES, INC. / NIMBUS DENTAL</span></div>
+            <div class="pl-meta-item"><strong>N° Factura:</strong> <span id="docFactura">EXP-2025-12</span></div>
+            <div class="pl-meta-item"><strong>Dirección:</strong> <span id="docDireccion">7888 Marathon Dr suite K</span></div>
+            <div class="pl-meta-item"><strong>Fecha envio:</strong> <span id="docFecha">2025-12-23</span></div>
+            <div class="pl-meta-item"><strong>Código Postal:</strong> <span id="docCodigoPostal">94550</span></div>
+            <div class="pl-meta-item"><strong>Teléfono:</strong> <span id="docTelefono">626-712 9449</span></div>
+            <div class="pl-meta-item"><strong>Ciudad / País:</strong> <span id="docCiudadPais">Livermore, CA, EE. UU.</span></div>
+        </div>
+
+        <table class="pl-table">
+            <thead>
+                <tr>
+                    <th>Empaque</th>
+                    <th>N°</th>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                    <th>Unidades</th>
+                    <th>Cajas</th>
+                    <th>P. Bruto (kg)</th>
+                    <th>P. Neto (kg)</th>
+                    <th>N° Lote</th>
+                    <th>N° Orden</th>
+                    <th>Vencimiento</th>
+                    <th>Medidas (cm)</th>
+                </tr>
+            </thead>
+            <tbody id="docTableBody"></tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="4" style="text-align:right;">TOTALES GENERALES:</td>
+                    <td id="docTotUnidades">0</td>
+                    <td id="docTotCajas">0</td>
+                    <td id="docTotPesoBruto">0.00</td>
+                    <td id="docTotPesoNeto">0.00</td>
+                    <td colspan="4"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="pl-notes">
+            <strong>📌 NOTAS LOGÍSTICAS:</strong>
+            <ul id="plNotesList">
+                <li><strong>Materiales Adicionales:</strong> Se contempla peso extra referente a plástico Stretch y esquineros protectores.</li>
+            </ul>
+        </div>
+
+        <div class="pl-footer">
+            <div>
+                <strong>Documento Generado por:</strong> Sistema Logístico Macrolab Asociados S.A.S.<br>
+                <strong>Estado:</strong> Aprobado para Despacho
+            </div>
+            <div class="signature-box">
+                <div class="signature-line">Firma Autorizada Exportaciones</div>
+                Macrolab Asociados S.A.S.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const catalogoInicial = {
+        "PT0358": { nombre: "SEDA DENTAL CEPIMAX 50M CANELA", unid_caja: 288, peso_caja_neto: 8.50, tara_caja: 0.65 },
+        "PT0089": { nombre: "02101705 + SEDA DENTAL DENTUP MENTA CON CERA * 400 M", unid_caja: 48, peso_caja_neto: 10.50, tara_caja: 0.70 },
+        "PT0355": { nombre: "SEDA DENTAL CEPIMAX 400M CANELA", unid_caja: 48, peso_caja_neto: 10.50, tara_caja: 0.70 },
+        "PT0353": { nombre: "SEDA DENTAL CEPIMAX X 400 M MENTA", unid_caja: 48, peso_caja_neto: 10.50, tara_caja: 0.70 },
+        "PT0150": { nombre: "SEDA DENTAL DENTUP MENTA 50 MTS", unid_caja: 288, peso_caja_neto: 8.50, tara_caja: 0.65 },
+        "PT0168": { nombre: "DENTAL FLOSS ECODENT PRIVATE LABEL MINT * 100 YARD", unid_caja: 144, peso_caja_neto: 7.20, tara_caja: 0.60 },
+        "PT0356": { nombre: "SEDA DENTA CEPIMAX 50 M MENTA", unid_caja: 288, peso_caja_neto: 8.50, tara_caja: 0.65 },
+        "PT0108": { nombre: "02103502 + DENTAL FLOSS ECODENT MINT*100 YARD (LOTE:26045)", unid_caja: 144, peso_caja_neto: 7.20, tara_caja: 0.60 },
+        "PT0380": { nombre: "SEDA DENTAL CEPIMAX PREMIUM 50M CARBON", unid_caja: 288, peso_caja_neto: 8.80, tara_caja: 0.65 },
+        "PT0025": { nombre: "02100409 + FRESH & GO FIO DENTAL BLANCO CON INSTRUCCIONES +", unid_caja: 200, peso_caja_neto: 6.50, tara_caja: 0.55 },
+        "PT0182": { nombre: "FRESH & GO FIO DENTAL 500 SACHES INDIV", unid_caja: 10, peso_caja_neto: 9.00, tara_caja: 0.80 },
+        "PT0206": { nombre: "FIO DENTAL FRESH & GO MINI 12 M MENTA", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0207": { nombre: "SEDA DENTAL F&G CANELA 12 M", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0208": { nombre: "FIO DENTAL FRESH & GO MINI 12 M BUBBLE GUM (HILO ROSADO)", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0209": { nombre: "FIO DENTAL FRESH & GO MINI 12 M BUBBLE GUM (HILO VERDE)", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0361": { nombre: "SEDA DENTAL GENIAL DENT 400 M MENTA", unid_caja: 48, peso_caja_neto: 10.50, tara_caja: 0.70 },
+        "PT0363": { nombre: "SEDA DENTAL GENIAL DENT VIAJERO 12M (MENTA)", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0364": { nombre: "SEDA DENTAL GENIAL DENT VIAJERO 12M (TUTTI)", unid_caja: 576, peso_caja_neto: 6.20, tara_caja: 0.50 },
+        "PT0368": { nombre: "SEDA DENTAL NIMBUS MENTA 5 YD", unid_caja: 2880, peso_caja_neto: 11.16, tara_caja: 0.78 },
+        "PT0378": { nombre: "SEDA DENTAL CEPIMAX PREMIUM 40M MENTA", unid_caja: 288, peso_caja_neto: 8.00, tara_caja: 0.65 },
+        "PT0379": { nombre: "SEDA DENTAL CEPIMAX PREMIUM 40M MENTA+CALENDULA+ALOE VERA", unid_caja: 288, peso_caja_neto: 8.00, tara_caja: 0.65 },
+        "PT0381": { nombre: "SEDA DENTAL CEPIMAX PREMIUM 25M MENTA", unid_caja: 288, peso_caja_neto: 7.50, tara_caja: 0.60 },
+        "PT0382": { nombre: "SEDA DENTAL MEDINOW 50M MENTA", unid_caja: 288, peso_caja_neto: 8.50, tara_caja: 0.65 },
+        "PT0383": { nombre: "SEDA DENTAL CEPIMAX DUOPACK 50M MENTA", unid_caja: 144, peso_caja_neto: 9.20, tara_caja: 0.70 },
+        "PT0384": { nombre: "SEDA DENTAL CEPIMAX DUOPACK 50M CANELA", unid_caja: 144, peso_caja_neto: 9.20, tara_caja: 0.70 },
+        "PT0386": { nombre: "SEDA DENTAL DUO PACK 50M (MENTA + TUTTI) GENIAL DENT", unid_caja: 144, peso_caja_neto: 9.20, tara_caja: 0.70 }
+    };
+
+    let itemsEnLista = [
+        { id: 'item-1', tipo_empaque: "Pallet", pallet_no: 1, sku: "PT0368", nombre: "SEDA DENTAL NIMBUS MENTA 5 YD", unidades: 28800, lote: "2506700", po: "5359", expiry: "2027-12-31", medidas: "100*120*140", peso_extra: 1.5 }
+    ];
+    let datosCalculados = { items: [], totales: {} };
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[c]);
+    }
+
+    async function inicializar() {
+        let catalogo = { ...catalogoInicial };
+        try {
+            const res = await fetch('/api/catalogo');
+            if (res.ok) {
+                const apiCat = await res.json();
+                if (apiCat && Object.keys(apiCat).length > 0) {
+                    catalogo = { ...catalogoInicial, ...apiCat };
+                }
+            }
+        } catch (e) {
+            console.error("Error al cargar catálogo remoto, usando catálogo precargado:", e);
+        }
+
+        const select = document.getElementById('producto');
+        select.innerHTML = '';
+        for (const [sku, p] of Object.entries(catalogo)) {
+            const opt = document.createElement('option');
+            opt.value = sku;
+            opt.textContent = `${sku} - ${p.nombre}`;
+            select.appendChild(opt);
+        }
+        if (select.options.length > 0) {
+            select.selectedIndex = 0;
+        }
+        await calcularBackend();
+    }
+
+    function toggleNuevoProducto() {
+        const form = document.getElementById("formNuevoProducto");
+        const icon = document.getElementById("toggleIcon");
+        if (form.style.display === "none") {
+            form.style.display = "block";
+            icon.innerText = "✖️ Cerrar";
+        } else {
+            form.style.display = "none";
+            icon.innerText = "➕ Crear Referencia";
+        }
+    }
+
+    async function guardarNuevaReferencia() {
+        const sku = document.getElementById("newSku").value.trim();
+        const nombre = document.getElementById("newNombre").value.trim();
+        const unid_caja = parseInt(document.getElementById("newUnidCaja").value) || 0;
+        const peso_caja_neto = parseFloat(document.getElementById("newPesoNeto").value) || 0;
+        const tara_caja = parseFloat(document.getElementById("newTaraCaja").value) || 0.78;
+
+        if (!sku || !nombre || unid_caja <= 0) {
+            return alert("Por favor completa los campos correctamente.");
+        }
+
+        catalogoInicial[sku] = { nombre, unid_caja, peso_caja_neto, tara_caja };
+
+        try {
+            await fetch('/api/catalogo/agregar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sku, nombre, unid_caja, peso_caja_neto, tara_caja })
+            });
+        } catch (e) {
+            console.log("Servidor local no disponible, guardando en memoria local.");
+        }
+
+        alert(`Referencia ${sku} registrada correctamente.`);
+        document.getElementById("newSku").value = "";
+        document.getElementById("newNombre").value = "";
+        toggleNuevoProducto();
+        await inicializar();
+    }
+
+    async function agregarProducto() {
+        const tipo_empaque = document.getElementById("tipoEmpaque").value;
+        const pallet_no = parseInt(document.getElementById("palletNo").value) || 1;
+        const selectProd = document.getElementById("producto");
+        const sku = selectProd.value;
+        
+        let nombre = "";
+        if (selectProd.selectedIndex >= 0) {
+            const text = selectProd.options[selectProd.selectedIndex].textContent;
+            nombre = text.includes(" - ") ? text.split(" - ").slice(1).join(" - ") : text;
+        }
+
+        const unidades = parseInt(document.getElementById("cantidad").value) || 0;
+        const lote = document.getElementById("lote").value;
+        const po = document.getElementById("po").value;
+        const expiry = document.getElementById("expiry").value;
+        const medidas = document.getElementById("medidas").value;
+        const peso_extra = parseFloat(document.getElementById("pesoExtra").value) || 0;
+
+        if (unidades <= 0) return alert("Ingresa una cantidad válida.");
+
+        itemsEnLista.push({ 
+            id: 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4), 
+            tipo_empaque, 
+            pallet_no, 
+            sku, 
+            nombre, 
+            unidades, 
+            lote, 
+            po, 
+            expiry, 
+            medidas, 
+            peso_extra 
+        });
+
+        await calcularBackend();
+    }
+
+    async function eliminarItem(id) {
+        itemsEnLista = itemsEnLista.filter(i => String(i.id) !== String(id));
+        await calcularBackend();
+    }
+
+    async function calcularBackend() {
+        try {
+            const res = await fetch('/api/calcular', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: itemsEnLista })
+            });
+            if (!res.ok) throw new Error("HTTP Status " + res.status);
+            const resData = await res.json();
+
+            datosCalculados.items = itemsEnLista.map((localItem, index) => {
+                const backItem = (resData.items && resData.items[index]) ? resData.items[index] : {};
+                return {
+                    ...localItem,
+                    ...backItem,
+                    id: localItem.id,
+                    tipo_empaque: localItem.tipo_empaque,
+                    nombre: localItem.nombre || backItem.nombre || "",
+                    po: localItem.po || backItem.po || "",
+                    expiry: localItem.expiry || backItem.expiry || "",
+                    medidas: localItem.medidas || backItem.medidas || ""
+                };
+            });
+
+            datosCalculados.totales = calcularTotalesGenerales(datosCalculados.items);
+            renderizarUI();
+        } catch (e) {
+            datosCalculados.items = itemsEnLista.map(item => {
+                const prodRef = catalogoInicial[item.sku] || { unid_caja: 2880, peso_caja_neto: 11.16, tara_caja: 0.78 };
+                const esPallet = item.tipo_empaque === "Pallet";
+                const pesoEstiba = esPallet ? 7.0 : 0.0;
+                const cajas = Math.ceil(item.unidades / prodRef.unid_caja);
+                const pesoNeto = (item.unidades / prodRef.unid_caja) * prodRef.peso_caja_neto;
+                const pesoBruto = pesoNeto + (cajas * prodRef.tara_caja) + pesoEstiba + item.peso_extra;
+
+                return {
+                    ...item,
+                    cajas: cajas,
+                    peso_bruto: pesoBruto,
+                    peso_neto: pesoNeto
+                };
+            });
+            datosCalculados.totales = calcularTotalesGenerales(datosCalculados.items);
+            renderizarUI();
+        }
+    }
+
+    function calcularTotalesGenerales(items) {
+        let unidades = 0, cajas = 0, peso_bruto = 0, peso_neto = 0;
+        const paletsUnicos = new Set();
+        items.forEach(i => {
+            unidades += i.unidades || 0;
+            cajas += i.cajas || 0;
+            peso_bruto += i.peso_bruto || 0;
+            peso_neto += i.peso_neto || 0;
+            if (i.pallet_no && i.tipo_empaque === "Pallet") paletsUnicos.add(i.pallet_no);
+        });
+        return { unidades, cajas, peso_bruto, peso_neto, total_pallets: paletsUnicos.size };
+    }
+
+    function renderizarUI() {
+        const bodyCalc = document.getElementById("listaItemsBody");
+        bodyCalc.innerHTML = "";
+        datosCalculados.items.forEach(item => {
+            bodyCalc.innerHTML += `
+                <tr>
+                    <td><small>${escapeHtml(item.tipo_empaque || 'Pallet')}</small></td>
+                    <td><strong>${escapeHtml(item.pallet_no)}</strong></td>
+                    <td>${escapeHtml(item.sku)}</td>
+                    <td>${(item.unidades || 0).toLocaleString()}</td>
+                    <td>${escapeHtml(item.lote || '')}</td>
+                    <td><button class="btn-delete" onclick="eliminarItem('${escapeHtml(item.id)}')">❌</button></td>
+                </tr>
+            `;
+        });
+
+        const bodyDoc = document.getElementById("docTableBody");
+        bodyDoc.innerHTML = "";
+        datosCalculados.items.forEach(item => {
+            bodyDoc.innerHTML += `
+                <tr>
+                    <td>${escapeHtml(item.tipo_empaque || 'Pallet')}</td>
+                    <td><strong>${escapeHtml(item.pallet_no)}</strong></td>
+                    <td><strong>${escapeHtml(item.sku)}</strong></td>
+                    <td style="text-align:left;">${escapeHtml(item.nombre || '')}</td>
+                    <td>${(item.unidades || 0).toLocaleString()}</td>
+                    <td>${item.cajas || 0}</td>
+                    <td>${Number(item.peso_bruto || 0).toFixed(2)}</td>
+                    <td>${Number(item.peso_neto || 0).toFixed(2)}</td>
+                    <td>${escapeHtml(item.lote || '')}</td>
+                    <td>${escapeHtml(item.po || '')}</td>
+                    <td>${escapeHtml(item.expiry || '')}</td>
+                    <td>${escapeHtml(item.medidas || '')}</td>
+                </tr>
+            `;
+        });
+
+        const t = datosCalculados.totales || {};
+        document.getElementById("docTotUnidades").innerText = (t.unidades || 0).toLocaleString();
+        document.getElementById("docTotCajas").innerText = t.cajas || 0;
+        document.getElementById("docTotPesoBruto").innerText = Number(t.peso_bruto || 0).toFixed(2);
+        document.getElementById("docTotPesoNeto").innerText = Number(t.peso_neto || 0).toFixed(2);
+
+        document.getElementById("kpiUnidades").innerText = (t.unidades || 0).toLocaleString();
+        document.getElementById("kpiCajas").innerText = t.cajas || 0;
+        document.getElementById("kpiPalets").innerText = t.total_pallets || 0;
+        document.getElementById("kpiPesoBruto").innerText = Number(t.peso_bruto || 0).toFixed(2);
+
+        actualizarMetadatos();
+        actualizarNotasLogisticas();
+    }
+
+    function actualizarNotasLogisticas() {
+        const hayPallets = datosCalculados.items.some(item => item.tipo_empaque === "Pallet");
+        const hayEmpaquetados = datosCalculados.items.some(item => item.tipo_empaque === "Empaquetado");
+        const notesList = document.getElementById("plNotesList");
+
+        let html = "";
+
+        if (hayPallets) {
+            html += `<li><strong>Estiba Plástica:</strong> Se suma una constante de <strong>7.0 kg</strong> de tara por cada estiba plástica al peso bruto total en ítems tipo Pallet.</li>`;
+        }
+        
+        if (hayEmpaquetados) {
+            html += `<li><strong>Empaquetado:</strong> Los ítems empaquetados no llevan peso de estiba plástica, únicamente la suma de la tara de su empaque correspondiente.</li>`;
+        }
+
+        html += `<li><strong>Materiales Adicionales:</strong> Se contempla peso extra referente a plástico Stretch y esquineros protectores.</li>`;
+
+        notesList.innerHTML = html;
+    }
+
+    function actualizarMetadatos() {
+        document.getElementById("docEmpresa").innerText = document.getElementById("empresa").value || "-";
+        document.getElementById("docFactura").innerText = document.getElementById("factura").value || "-";
+        document.getElementById("docDireccion").innerText = document.getElementById("direccion").value || "-";
+        document.getElementById("docCodigoPostal").innerText = document.getElementById("codigo_postal").value || "-";
+        document.getElementById("docFecha").innerText = document.getElementById("fecha").value || "-";
+        document.getElementById("docCiudadPais").innerText = document.getElementById("ciudad_pais").value || "-";
+        document.getElementById("docTelefono").innerText = document.getElementById("telefono").value || "-";
+    }
+
+    function descargarPDF() {
+        window.scrollTo(0, 0);
+
+        const elemento = document.getElementById('packingListArea');
+        const numFactura = document.getElementById("factura").value || "Lista_Empaque";
+
+        const opciones = {
+            margin:       [8, 8, 8, 8],
+            filename:     `Lista_Empaque_${numFactura}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { 
+                scale: 2, 
+                useCORS: true,
+                scrollY: 0,
+                windowWidth: document.documentElement.offsetWidth
+            },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        };
+
+        html2pdf().set(opciones).from(elemento).save();
+    }
+
+    window.onload = inicializar;
+</script>
+</body>
+</html>

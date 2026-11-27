@@ -1,0 +1,16 @@
+.venv/
+.server-venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+data/
+*.sqlite3
+*.db
+.env
+*.spec
+Build-Server.ps1
+README_SERVIDOR.md
+requirements-windows.txt
+Run-Server.bat
+logistica.py

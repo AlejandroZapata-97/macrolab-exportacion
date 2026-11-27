@@ -1,0 +1,194 @@
+{
+  "PT0358": {
+    "nombre": "SEDA DENTAL CEPIMAX 50M CANELA",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.5,
+    "tara_caja": 0.65
+  },
+  "PT0089": {
+    "nombre": "02101705 + SEDA DENTAL DENTUP MENTA CON CERA * 400 M",
+    "unid_caja": 48,
+    "peso_caja_neto": 10.5,
+    "tara_caja": 0.7
+  },
+  "PT0355": {
+    "nombre": "SEDA DENTAL CEPIMAX 400M CANELA",
+    "unid_caja": 48,
+    "peso_caja_neto": 10.5,
+    "tara_caja": 0.7
+  },
+  "PT0353": {
+    "nombre": "SEDA DENTAL CEPIMAX X 400 M MENTA",
+    "unid_caja": 48,
+    "peso_caja_neto": 10.5,
+    "tara_caja": 0.7
+  },
+  "PT0150": {
+    "nombre": "SEDA DENTAL DENTUP MENTA 50 MTS",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.5,
+    "tara_caja": 0.65
+  },
+  "PT0168": {
+    "nombre": "DENTAL FLOSS ECODENT PRIVATE LABEL MINT * 100 YARD",
+    "unid_caja": 144,
+    "peso_caja_neto": 7.2,
+    "tara_caja": 0.6
+  },
+  "PT0356": {
+    "nombre": "SEDA DENTA CEPIMAX 50 M MENTA",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.5,
+    "tara_caja": 0.65
+  },
+  "PT0108": {
+    "nombre": "02103502 + DENTAL FLOSS ECODENT MINT*100 YARD (LOTE:26045)",
+    "unid_caja": 144,
+    "peso_caja_neto": 7.2,
+    "tara_caja": 0.6
+  },
+  "PT0380": {
+    "nombre": "SEDA DENTAL CEPIMAX PREMIUM 50M CARBON",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.8,
+    "tara_caja": 0.65
+  },
+  "PT0025": {
+    "nombre": "02100409 + FRESH & GO FIO DENTAL BLANCO CON INSTRUCCIONES +",
+    "unid_caja": 200,
+    "peso_caja_neto": 6.5,
+    "tara_caja": 0.55
+  },
+  "PT0182": {
+    "nombre": "FRESH & GO FIO DENTAL 500 SACHES INDIV",
+    "unid_caja": 10,
+    "peso_caja_neto": 9.0,
+    "tara_caja": 0.8
+  },
+  "PT0206": {
+    "nombre": "FIO DENTAL FRESH & GO MINI 12 M MENTA",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0207": {
+    "nombre": "SEDA DENTAL F&G CANELA 12 M",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0208": {
+    "nombre": "FIO DENTAL FRESH & GO MINI 12 M BUBBLE GUM (HILO ROSADO)",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0209": {
+    "nombre": "FIO DENTAL FRESH & GO MINI 12 M BUBBLE GUM (HILO VERDE)",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0361": {
+    "nombre": "SEDA DENTAL GENIAL DENT 400 M MENTA",
+    "unid_caja": 48,
+    "peso_caja_neto": 10.5,
+    "tara_caja": 0.7
+  },
+  "PT0363": {
+    "nombre": "SEDA DENTAL GENIAL DENT VIAJERO 12M (MENTA)",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0364": {
+    "nombre": "SEDA DENTAL GENIAL DENT VIAJERO 12M (TUTTI)",
+    "unid_caja": 576,
+    "peso_caja_neto": 6.2,
+    "tara_caja": 0.5
+  },
+  "PT0368": {
+    "nombre": "DENTAL FLOSS MENTA 5 YRDS X 2880 UND",
+    "unid_caja": 2880,
+    "peso_caja_neto": 11.16,
+    "peso_caja_bruto": 11.94
+  },
+  "PT0378": {
+    "nombre": "SEDA DENTAL CEPIMAX PREMIUM 40M MENTA",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.0,
+    "tara_caja": 0.65
+  },
+  "PT0379": {
+    "nombre": "SEDA DENTAL CEPIMAX PREMIUM 40M MENTA+CALENDULA+ALOE VERA",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.0,
+    "tara_caja": 0.65
+  },
+  "PT0381": {
+    "nombre": "SEDA DENTAL CEPIMAX PREMIUM 25M MENTA",
+    "unid_caja": 288,
+    "peso_caja_neto": 7.5,
+    "tara_caja": 0.6
+  },
+  "PT0382": {
+    "nombre": "SEDA DENTAL MEDINOW 50M MENTA",
+    "unid_caja": 288,
+    "peso_caja_neto": 8.5,
+    "tara_caja": 0.65
+  },
+  "PT0383": {
+    "nombre": "SEDA DENTAL CEPIMAX DUOPACK 50M MENTA",
+    "unid_caja": 144,
+    "peso_caja_neto": 9.2,
+    "tara_caja": 0.7
+  },
+  "PT0384": {
+    "nombre": "SEDA DENTAL CEPIMAX DUOPACK 50M CANELA",
+    "unid_caja": 144,
+    "peso_caja_neto": 9.2,
+    "tara_caja": 0.7
+  },
+  "PT0386": {
+    "nombre": "SEDA DENTAL DUO PACK 50M (MENTA + TUTTI) GENIAL DENT",
+    "unid_caja": 144,
+    "peso_caja_neto": 9.2,
+    "tara_caja": 0.7
+  },
+  "PT0390": {
+    "nombre": "SEDA DENTAL UKELELE 400M PERU",
+    "unid_caja": 10,
+    "peso_caja_neto": 1.06,
+    "peso_caja_bruto": 1.15
+  },
+  "PT0391": {
+    "nombre": "SEDA DENTAL UKELELE TUTTI 400M PERU",
+    "unid_caja": 10,
+    "peso_caja_neto": 0.97,
+    "peso_caja_bruto": 1.06
+  },
+  "PT0392": {
+    "nombre": "SEDA DENTAL UKELELE MENTA 50M PERU",
+    "unid_caja": 24,
+    "peso_caja_neto": 0.54,
+    "peso_caja_bruto": 0.62
+  },
+  "PT0393": {
+    "nombre": "SEDA DENTAL UKELELE TUTTI 50M PERU",
+    "unid_caja": 24,
+    "peso_caja_neto": 0.54,
+    "peso_caja_bruto": 0.62
+  },
+  "PT0394": {
+    "nombre": "SEDA DENTAL UKELELE CANELA 50M PERU",
+    "unid_caja": 24,
+    "peso_caja_neto": 0.54,
+    "peso_caja_bruto": 0.62
+  },
+  "PT0395": {
+    "nombre": "SEDA DENTAL UKELELE CANELA 400M PERU",
+    "unid_caja": 10,
+    "peso_caja_neto": 0.97,
+    "peso_caja_bruto": 1.06
+  }
+}
