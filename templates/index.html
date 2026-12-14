@@ -42,6 +42,11 @@
         .btn-primary { background: #1F4E78; color: white; }
         .btn-pdf { background: #c0392b; color: white; }
         .btn-pdf:hover { background: #a93226; }
+        .catalog-actions { display: flex; gap: 8px; margin: -4px 0 12px; }
+        .catalog-actions .btn { padding: 10px 8px; }
+        .btn-catalog-add { background: #27ae60; color: white; }
+        .btn-catalog-edit { background: #e2e8f0; color: #1F4E78; }
+        @media (max-width: 520px) { .catalog-actions { flex-direction: column; } }
 
         .packing-list-panel { flex: 1.6; min-width: 600px; background: #ffffff; border-radius: 10px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #d9d9d9; height: auto !important; overflow: visible !important; }
         .pl-header { border-bottom: 3px solid #1F4E78; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -84,16 +89,13 @@
 <div class="grid-container">
     <div class="calculator-panel">
         
-        <!-- MÓDULO PARA CREAR NUEVAS REFERENCIAS -->
-        <div class="panel-header" style="background: #27ae60; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleNuevoProducto()">
-            <span>⚙️ Registros de Catálogo</span>
-            <span id="toggleIcon">➕ Crear Referencia</span>
+        <!-- MÓDULO PARA REGISTRAR Y MODIFICAR REFERENCIAS -->
+        <div class="panel-header" style="background: #27ae60;">⚙️ Registros de Catálogo</div>
+        <div class="catalog-actions">
+            <button type="button" class="btn btn-catalog-add" onclick="cambiarModoCatalogo('crear')">➕ Agregar referencia</button>
+            <button type="button" class="btn btn-catalog-edit" onclick="cambiarModoCatalogo('editar')">✏️ Modificar referencia</button>
         </div>
         <div id="formNuevoProducto" style="display: none; background: #f8f9fa; padding: 12px; border-radius: 6px; border: 1px solid #dcdcdc; margin-bottom: 15px;">
-            <div class="form-row">
-                <button type="button" class="btn btn-primary" style="padding:8px;" onclick="cambiarModoCatalogo('crear')">➕ Nueva referencia</button>
-                <button type="button" class="btn" style="padding:8px; background:#e2e8f0; color:#1F4E78;" onclick="cambiarModoCatalogo('editar')">✏️ Editar referencia</button>
-            </div>
             <div id="selectorEdicion" class="form-group" style="display:none;">
                 <label for="referenciaEditar">Referencia del catálogo:</label>
                 <select id="referenciaEditar" onchange="cargarReferenciaEdicion()"></select>
@@ -505,21 +507,10 @@
         await calcularBackend();
     }
 
-    function toggleNuevoProducto() {
-        const form = document.getElementById("formNuevoProducto");
-        const icon = document.getElementById("toggleIcon");
-        if (form.style.display === "none") {
-            form.style.display = "block";
-            icon.innerText = "✖️ Cerrar";
-        } else {
-            form.style.display = "none";
-            icon.innerText = "➕ Crear Referencia";
-        }
-    }
-
     function cambiarModoCatalogo(modo) {
         modoCatalogo = modo;
         const editando = modo === 'editar';
+        document.getElementById('formNuevoProducto').style.display = 'block';
         document.getElementById('selectorEdicion').style.display = editando ? 'block' : 'none';
         document.getElementById('newSku').readOnly = editando;
         document.getElementById('btnGuardarReferencia').textContent = editando
