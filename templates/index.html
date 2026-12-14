@@ -196,6 +196,17 @@
         </table>
 
         <div class="panel-header" style="background: #2f5597;">📄 Datos del Documento</div>
+        <div class="form-row" style="align-items:flex-end;">
+            <div class="form-group" style="flex:2;">
+                <label for="embarqueGuardado">Documentos guardados:</label>
+                <select id="embarqueGuardado"></select>
+            </div>
+            <button type="button" class="btn btn-primary" style="padding:8px; margin-bottom:8px;" onclick="cargarEmbarqueGuardado()">Abrir</button>
+        </div>
+        <div class="btn-group" style="margin:0 0 12px;">
+            <button type="button" class="btn btn-primary" onclick="guardarEmbarque()">💾 Guardar documento</button>
+            <button type="button" class="btn" style="background:#e2e8f0; color:#1F4E78;" onclick="nuevoEmbarque()">＋ Nuevo documento</button>
+        </div>
         <div class="form-row">
             <div class="form-group">
                 <label for="factura">N° Factura:</label>
@@ -354,6 +365,7 @@
     let datosCalculados = { items: [], totales: {} };
     let catalogoActual = { ...catalogoInicial };
     let modoCatalogo = 'crear';
+    let embarqueActualId = null;
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -398,6 +410,98 @@
         if (select.options.length > 0) {
             select.selectedIndex = 0;
         }
+        await actualizarListaEmbarques();
+        await calcularBackend();
+    }
+
+    async function actualizarListaEmbarques() {
+        const select = document.getElementById('embarqueGuardado');
+        try {
+            const res = await fetch('/api/embarques');
+            if (!res.ok) throw new Error('No se pudieron cargar los documentos guardados.');
+            const embarques = await res.json();
+            select.innerHTML = '<option value="">Selecciona un documento...</option>';
+            for (const e of embarques) {
+                const opt = document.createElement('option');
+                opt.value = e.id;
+                opt.textContent = `${e.factura} — ${e.empresa} (${e.fecha_envio || 'sin fecha'})`;
+                select.appendChild(opt);
+            }
+            if (embarqueActualId) select.value = embarqueActualId;
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function datosActualesEmbarque() {
+        return {
+            factura: document.getElementById('factura').value.trim(),
+            fecha: document.getElementById('fecha').value,
+            empresa: document.getElementById('empresa').value.trim(),
+            telefono: document.getElementById('telefono').value.trim(),
+            direccion: document.getElementById('direccion').value.trim(),
+            codigo_postal: document.getElementById('codigo_postal').value.trim(),
+            ciudad_pais: document.getElementById('ciudad_pais').value.trim(),
+            items: itemsEnLista
+        };
+    }
+
+    async function guardarEmbarque() {
+        const payload = datosActualesEmbarque();
+        if (!payload.factura || !payload.empresa || !payload.items.length) {
+            return alert('Completa factura, cliente y agrega al menos una referencia.');
+        }
+        try {
+            const editando = Boolean(embarqueActualId);
+            const endpoint = editando ? `/api/embarques/${encodeURIComponent(embarqueActualId)}` : '/api/embarques';
+            const res = await fetch(endpoint, {
+                method: editando ? 'PUT' : 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'No se pudo guardar el documento.');
+            embarqueActualId = data.embarque.id;
+            await actualizarListaEmbarques();
+            alert(editando ? 'Documento actualizado.' : 'Documento guardado.');
+        } catch (e) {
+            alert(e.message || 'No se pudo conectar con la base de datos.');
+        }
+    }
+
+    async function cargarEmbarqueGuardado() {
+        const id = document.getElementById('embarqueGuardado').value;
+        if (!id) return alert('Selecciona un documento guardado.');
+        try {
+            const res = await fetch(`/api/embarques/${encodeURIComponent(id)}`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'No se pudo abrir el documento.');
+            embarqueActualId = data.id;
+            document.getElementById('factura').value = data.factura;
+            document.getElementById('fecha').value = data.fecha_envio;
+            document.getElementById('empresa').value = data.empresa;
+            document.getElementById('telefono').value = data.telefono;
+            document.getElementById('direccion').value = data.direccion;
+            document.getElementById('codigo_postal').value = data.codigo_postal;
+            document.getElementById('ciudad_pais').value = data.ciudad_pais;
+            itemsEnLista = data.items.map(item => ({ ...item, id: String(item.id) }));
+            actualizarMetadatos();
+            await calcularBackend();
+            await actualizarListaEmbarques();
+        } catch (e) {
+            alert(e.message || 'No se pudo conectar con la base de datos.');
+        }
+    }
+
+    async function nuevoEmbarque() {
+        if ((embarqueActualId || itemsEnLista.length) && !confirm('¿Iniciar un documento nuevo? Los cambios sin guardar se perderán.')) return;
+        embarqueActualId = null;
+        document.getElementById('embarqueGuardado').value = '';
+        for (const id of ['factura', 'fecha', 'empresa', 'telefono', 'direccion', 'codigo_postal', 'ciudad_pais']) {
+            document.getElementById(id).value = '';
+        }
+        itemsEnLista = [];
+        actualizarMetadatos();
         await calcularBackend();
     }
 
